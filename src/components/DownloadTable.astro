@@ -1,0 +1,59 @@
+---
+import type { Release } from '../lib/types';
+import { formatBytes, formatDate, groupDownloads, downloadLabel } from '../lib/format';
+import { repoUrl } from '../lib/plugins';
+
+interface Props {
+  release: Release | null;
+  repo: string;
+}
+const { release, repo } = Astro.props;
+const groups = groupDownloads(release);
+---
+
+<div class="panel" id="download">
+  <h2>Download</h2>
+
+  {release ? (
+    <>
+      <p class="release-line">
+        <span class="badge accent">{release.tag}</span>
+        <span>Released {formatDate(release.published)}</span>
+        <span>{release.downloads.toLocaleString('en-GB')} downloads</span>
+        <a href={`${repoUrl(repo)}/releases`} rel="noopener">All releases</a>
+      </p>
+
+      <div class="download-groups">
+        {groups.map((group) => (
+          <div class="download-group">
+            <h3>{group.label}</h3>
+            <ul class="download-list">
+              {group.assets.map((asset) => (
+                <li>
+                  <a href={asset.url} rel="noopener">{downloadLabel(asset)}</a>
+                  <span class="muted small">{asset.name}</span>
+                  <span class="size">{formatBytes(asset.size)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <p class="small muted" style="margin-top:1.25rem">
+        Every binary is GPL-2.0-or-later: the corresponding source is the{' '}
+        <a href={`${repoUrl(repo)}/tree/${release.tag}`} rel="noopener">tagged tree</a>{' '}
+        and the source archive above.
+      </p>
+    </>
+  ) : (
+    <>
+      <p class="muted">
+        No tagged release yet. Build it from source, or watch the repository for the first release.
+      </p>
+      <p>
+        <a href={repoUrl(repo)} rel="noopener">Source and build instructions →</a>
+      </p>
+    </>
+  )}
+</div>

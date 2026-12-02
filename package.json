@@ -1,0 +1,32 @@
+{
+  "name": "dataforte-audio-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Aggregates the Dataforte plugin repositories into one website",
+  "scripts": {
+    "fetch": "node scripts/fetch-plugins.mjs",
+    "build": "node scripts/fetch-plugins.mjs && astro build",
+    "dev": "node scripts/fetch-plugins.mjs && astro dev",
+    "dev:fragment": "node scripts/dev-fragment.mjs",
+    "preview": "astro preview",
+    "check": "astro check",
+    "lock:update": "node scripts/update-lock.mjs",
+    "lock:update-all": "node scripts/update-lock.mjs --all"
+  },
+  "dependencies": {
+    "@dataforte/site-spec": "file:../site-spec",
+    "astro": "^7.4.14",
+    "markdown-it": "^14.1.0",
+    "sharp": "^0.34.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.5",
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^26.6.11",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

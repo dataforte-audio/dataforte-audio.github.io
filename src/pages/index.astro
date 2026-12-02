@@ -1,0 +1,81 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PedalCard from '../components/PedalCard.astro';
+import { getPlugins, usedCategories } from '../lib/plugins';
+import { categoryLabel } from '@dataforte/site-spec';
+
+const plugins = getPlugins();
+const categories = usedCategories(plugins);
+const uncategorised = plugins.filter((p) => p.data.categories.length === 0).length;
+---
+
+<Layout title="Dataforte Audio — guitar and studio plugins">
+  <section>
+    <h1>Plugins built from the circuit up</h1>
+    <p class="hero-blurb">
+      <strong>{plugins.length} plugins</strong> for LV2, VST3, CLAP and AU: pedal and amp emulations
+      derived from traced schematics and solved per sample, with presets taken from the records they
+      were played on. Every plugin is free software, and every page here is published from that
+      plugin's own repository.
+    </p>
+  </section>
+
+  <div class="filters" id="filters">
+    {categories.length > 0 && (
+      <>
+        <button class="chip" type="button" data-category="*" aria-pressed="true">All</button>
+        {categories.map((c) => (
+          <button class="chip" type="button" data-category={c} aria-pressed="false">{categoryLabel(c)}</button>
+        ))}
+      </>
+    )}
+    <input type="search" id="plugin-search" placeholder="Filter by name…" aria-label="Filter plugins by name" />
+  </div>
+
+  <ul class="grid" id="plugin-grid">
+    {plugins.map((plugin) => <PedalCard plugin={plugin} />)}
+  </ul>
+
+  <p class="empty-state" id="no-results" hidden>No plugin matches that filter.</p>
+
+  {uncategorised > 0 && (
+    <p class="small muted" style="margin-top:2rem">
+      {uncategorised} plugin{uncategorised === 1 ? '' : 's'} not yet categorised: their page is generated
+      from the repository README until the repository publishes a site fragment.
+    </p>
+  )}
+</Layout>
+
+<script>
+  // Progressive enhancement only: without JavaScript every plugin is listed.
+  const grid = document.getElementById('plugin-grid');
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('#filters .chip')];
+  const search = document.getElementById('plugin-search') as HTMLInputElement | null;
+  const empty = document.getElementById('no-results');
+  const cards = [...(grid?.children ?? [])] as HTMLElement[];
+
+  let category = '*';
+
+  const apply = () => {
+    const term = (search?.value ?? '').trim().toLowerCase();
+    let shown = 0;
+    for (const card of cards) {
+      const matchesCategory = category === '*' || (card.dataset.categories ?? '').split(' ').includes(category);
+      const matchesTerm = !term || (card.dataset.search ?? '').includes(term);
+      const visible = matchesCategory && matchesTerm;
+      card.hidden = !visible;
+      if (visible) shown++;
+    }
+    if (empty) empty.hidden = shown > 0;
+  };
+
+  for (const chip of chips) {
+    chip.addEventListener('click', () => {
+      category = chip.dataset.category ?? '*';
+      for (const other of chips) other.setAttribute('aria-pressed', String(other === chip));
+      apply();
+    });
+  }
+
+  search?.addEventListener('input', apply);
+</script>

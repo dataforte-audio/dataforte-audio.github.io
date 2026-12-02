@@ -1,0 +1,76 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  bodyClass?: string;
+}
+
+const {
+  title,
+  description = 'Guitar and studio plugins for LV2, VST3, CLAP and AU — circuit-accurate emulations built by Dataforte Audio.',
+  image,
+  bodyClass
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = image ? new URL(image, Astro.site).href : undefined;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Dataforte Audio plugins" href="/feed.xml" />
+    <meta name="theme-color" content="#14161a" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dataforte Audio" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
+  </head>
+  <body class={bodyClass}>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="shell">
+        <a class="wordmark" href="/">Dataforte<span>Audio</span></a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>Plugins</a>
+          <a href="/about/">About</a>
+          <a href="https://github.com/dataforte-audio" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="shell">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell">
+        <p>
+          Plugin pages are published from each plugin's own repository and collected here.
+          <br />
+          Plugin code is <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html" rel="noopener">GPL-2.0-or-later</a>;
+          site content is CC BY-SA 4.0.
+        </p>
+        <p>© {year} Dataforte Audio</p>
+      </div>
+    </footer>
+  </body>
+</html>

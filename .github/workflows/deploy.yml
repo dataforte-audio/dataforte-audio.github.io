@@ -1,0 +1,73 @@
+name: Deploy
+
+# The site is rebuilt when:
+#   - this repository changes (layout, taxonomy, lockfile);
+#   - a plugin repository signals that its page changed (repository_dispatch);
+#   - nightly, so release data and version numbers stay fresh.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [plugin-updated]
+  schedule:
+    - cron: '17 4 * * *'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+        with:
+          path: app
+
+      # The content contract is a sibling repository; package.json resolves it
+      # as file:../site-spec so both sides always use the same schema version.
+      - name: Check out the content contract
+        uses: actions/checkout@v4
+        with:
+          repository: dataforte-audio/site-spec
+          path: site-spec
+          ref: v1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Install
+        working-directory: app
+        run: npm ci
+
+      - name: Fetch plugin fragments and build
+        working-directory: app
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run build
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: app/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-22.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

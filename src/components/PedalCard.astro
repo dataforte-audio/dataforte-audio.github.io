@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import type { PluginEntry } from '../lib/types';
+import { fragmentImage } from '../lib/images';
+import { categoryLabel, statusLabel } from '@dataforte/site-spec';
+
+interface Props {
+  plugin: PluginEntry;
+}
+const { plugin } = Astro.props;
+const { data, meta } = plugin;
+const hero = fragmentImage(plugin.dir, data.hero);
+---
+
+<li
+  class="card"
+  data-categories={data.categories.join(' ')}
+  data-search={`${data.name} ${data.tagline} ${data.tags.join(' ')}`.toLowerCase()}
+>
+  <a class="card-link" href={`/plugins/${data.id}/`}>
+    <div class="card-media">
+      {hero && (
+        <Image
+          src={hero}
+          alt=""
+          width={640}
+          widths={[320, 640]}
+          sizes="(max-width: 700px) 90vw, 320px"
+          format="webp"
+          loading="lazy"
+          decoding="async"
+        />
+      )}
+    </div>
+    <div class="card-body">
+      <h2 class="card-title">{data.name}</h2>
+      <p class="card-tagline">{data.tagline}</p>
+      <div class="card-foot">
+        {data.categories.slice(0, 2).map((c) => <span class="badge">{categoryLabel(c)}</span>)}
+        {data.status !== 'stable' && <span class="badge warn">{statusLabel(data.status)}</span>}
+        {meta.generated && <span class="badge">README</span>}
+      </div>
+    </div>
+  </a>
+</li>

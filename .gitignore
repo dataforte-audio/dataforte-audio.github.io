@@ -1,0 +1,7 @@
+# Filled at build time from plugins.lock.json — never commit it.
+vendor/
+dist/
+.astro/
+node_modules/
+*.log
+.DS_Store

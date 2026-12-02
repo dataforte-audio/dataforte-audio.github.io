@@ -1,0 +1,54 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getPlugins } from '../../lib/plugins';
+
+const plugins = getPlugins();
+const fallbacks = plugins.filter((p) => p.meta.generated).length;
+---
+
+<Layout title="About — Dataforte Audio" description="How Dataforte Audio plugins are built, licensed and published.">
+  <h1>About</h1>
+
+  <div class="prose">
+    <p>
+      Dataforte Audio builds guitar and studio plugins the slow way: from traced schematics and
+      measured units, with the circuit solved per sample rather than approximated by a chain of
+      filters. Each plugin ships an LV2 bundle (with a modgui for MOD Audio devices), plus VST3,
+      CLAP and AU builds, and documents every deviation from the original in its README.
+    </p>
+
+    <h2>Free software</h2>
+    <p>
+      Every plugin here is licensed <strong>GPL-2.0-or-later</strong>. The corresponding source for
+      each release is the tagged tree in its repository and the source archive published with the
+      binaries. The text, artwork and audio on this site are licensed
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>.
+    </p>
+    <p>
+      Product names such as those of the pedals these plugins emulate are trademarks of their
+      owners. They appear here only to say what a plugin is modelled on; no affiliation or
+      endorsement is implied.
+    </p>
+
+    <h2>How this site is built</h2>
+    <p>
+      Each plugin's page lives in that plugin's own repository, in a <code>site/</code> directory
+      containing a small <code>plugin.json</code>, a Markdown body and pre-rendered images. This
+      site collects those fragments, validates them against a shared schema, and renders them with
+      one layout. Download tables and version numbers are read from GitHub Releases at build time,
+      never typed by hand, so they cannot go stale.
+    </p>
+    <p>
+      The site pins each plugin to a commit in
+      <a href="https://github.com/dataforte-audio/dataforte-audio.github.io/blob/main/plugins.lock.json" rel="noopener">
+        <code>plugins.lock.json</code>
+      </a>, so a published page always corresponds to a known revision.
+      {fallbacks > 0 && (
+        <>
+          {' '}Today {fallbacks} of {plugins.length} pages are generated from their repository README
+          because that plugin has not published a fragment yet.
+        </>
+      )}
+    </p>
+  </div>
+</Layout>

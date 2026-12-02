@@ -1,0 +1,87 @@
+name: Update plugin pins
+
+# Keeps plugins.lock.json moving without letting a plugin repository change
+# the published site on its own: the update lands as a pull request.
+on:
+  repository_dispatch:
+    types: [plugin-updated]
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: 'owner/repo to pin (empty = every plugin)'
+        required: false
+      sha:
+        description: 'commit SHA (default: that repository main)'
+        required: false
+  schedule:
+    - cron: '23 5 * * 1'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-22.04
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: app
+
+      - uses: actions/checkout@v4
+        with:
+          repository: dataforte-audio/site-spec
+          path: site-spec
+          ref: v1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - run: npm ci
+        working-directory: app
+
+      - name: Update the lockfile
+        id: update
+        working-directory: app
+        env:
+          TARGET_REPO: ${{ github.event.client_payload.repo || inputs.repo }}
+          TARGET_SHA: ${{ github.event.client_payload.sha || inputs.sha }}
+        run: |
+          if [ -n "$TARGET_REPO" ]; then
+            ARGS="$TARGET_REPO"
+            [ -n "$TARGET_SHA" ] && ARGS="$ARGS $TARGET_SHA"
+            node scripts/update-lock.mjs $ARGS
+          else
+            node scripts/update-lock.mjs --all
+          fi
+          if git diff --quiet -- plugins.lock.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git diff -- plugins.lock.json | tee /tmp/lock.diff
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open or refresh the pull request
+        if: steps.update.outputs.changed == 'true'
+        working-directory: app
+        run: |
+          git config user.name 'dataforte-bot'
+          git config user.email 'bot@dataforte.net'
+          git checkout -B lock/update
+          git add plugins.lock.json
+          git commit -m 'Pin updated plugin revisions'
+          git push --force-with-lease origin lock/update
+
+          if [ -z "$(gh pr list --head lock/update --state open --json number --jq '.[0].number')" ]; then
+            gh pr create \
+              --title 'Pin updated plugin revisions' \
+              --body "$(printf 'Automatic update from the plugin repositories.\n\n```\n%s\n```\n\nReview the diff, then merge to rebuild the site.' "$(cat /tmp/lock.diff)")" \
+              --base main --head lock/update
+          else
+            echo "pull request already open; the push updated it"
+          fi

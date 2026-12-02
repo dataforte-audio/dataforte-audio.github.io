@@ -1,0 +1,189 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import DownloadTable from '../../components/DownloadTable.astro';
+import PresetGallery from '../../components/PresetGallery.astro';
+import DemoList from '../../components/DemoList.astro';
+import { getPlugins, repoUrl } from '../../lib/plugins';
+import { fragmentImage } from '../../lib/images';
+import { renderMarkdown } from '../../lib/markdown';
+import type { PluginEntry } from '../../lib/types';
+import { categoryLabel, statusLabel } from '@dataforte/site-spec';
+
+export function getStaticPaths() {
+  return getPlugins().map((plugin) => ({
+    params: { id: plugin.data.id },
+    props: { plugin }
+  }));
+}
+
+interface Props {
+  plugin: PluginEntry;
+}
+
+const { plugin } = Astro.props;
+const { data, meta, release } = plugin;
+const hero = fragmentImage(plugin.dir, data.hero);
+const gallery = data.gallery.flatMap((item) => {
+  const image = fragmentImage(plugin.dir, item.image);
+  return image ? [{ ...item, image }] : [];
+});
+
+const based = [data.based_on?.year, data.based_on?.maker, data.based_on?.circuit].filter(Boolean).join(' ');
+const body = plugin.body ? renderMarkdown(plugin.body) : '';
+const docsUrl = data.links.docs ? `${repoUrl(meta.repo)}/blob/${meta.sha}/${data.links.docs}` : null;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: data.name,
+  description: data.tagline,
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Linux, macOS, Windows',
+  softwareVersion: release?.tag ?? undefined,
+  license: 'https://www.gnu.org/licenses/old-licenses/gpl-2.0.html',
+  url: new URL(`/plugins/${data.id}/`, Astro.site).href,
+  downloadUrl: release?.url,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }
+};
+---
+
+<Layout
+  title={`${data.name} — Dataforte Audio`}
+  description={data.tagline}
+  image={hero?.src}
+>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="/">Plugins</a> / {data.name}
+  </nav>
+
+  <div class="plugin-head">
+    <div>
+      <h1>{data.name}</h1>
+      <p class="plugin-tagline">{data.tagline}</p>
+
+      <div class="plugin-meta">
+        {data.categories.map((c) => <span class="badge accent">{categoryLabel(c)}</span>)}
+        <span class="badge">{statusLabel(data.status)}</span>
+        {release && <span class="badge">{release.tag}</span>}
+        {meta.generated && <span class="badge warn">README fallback</span>}
+      </div>
+
+      {based && <p class="small muted">After the {based}.</p>}
+      {data.based_on?.note && <p class="small muted">{data.based_on.note}</p>}
+
+      {data.features.length > 0 && (
+        <ul class="feature-list">
+          {data.features.map((feature) => <li>{feature}</li>)}
+        </ul>
+      )}
+
+      <p>
+        <a href="#download">Download</a>
+        {release && data.demos.length > 0 && <> · <a href="#listen">Listen</a></>}
+        {plugin.presets.length > 0 && <> · <a href="#presets">Presets</a></>}
+        {' · '}
+        <a href={repoUrl(meta.repo)} rel="noopener">Source</a>
+      </p>
+    </div>
+
+    {hero && (
+      <figure class="plugin-hero" style="margin:0">
+        <Image
+          src={hero}
+          alt={data.hero_alt ?? `${data.name} interface`}
+          widths={[480, 960, 1440]}
+          sizes="(max-width: 820px) 92vw, 440px"
+          format="webp"
+          loading="eager"
+          decoding="async"
+        />
+        <figcaption>{data.hero_alt ?? `${data.name} at its default settings`}</figcaption>
+      </figure>
+    )}
+  </div>
+
+  {meta.generated && (
+    <div class="notice">
+      <strong>This page is generated from the repository README.</strong>{' '}
+      It is complete enough to install the plugin, but it has no curated screenshots, presets or
+      audio demos yet. Adding <code>site/plugin.json</code> to{' '}
+      <a href={repoUrl(meta.repo)} rel="noopener">{meta.repo}</a> replaces it.
+    </div>
+  )}
+
+  <DownloadTable release={release} repo={meta.repo} />
+
+  {data.demos.length > 0 && (
+    <div id="listen">
+      <DemoList demos={data.demos} dir={plugin.dir} />
+    </div>
+  )}
+
+  {plugin.presets.length > 0 && (
+    <div id="presets">
+      <PresetGallery presets={plugin.presets} dir={plugin.dir} />
+    </div>
+  )}
+
+  {gallery.length > 0 && (
+    <section class="panel">
+      <h2>Screenshots</h2>
+      <div class="preset-grid">
+        {gallery.map((item) => (
+          <figure class="preset" style="margin:0">
+            <Image
+              src={item.image}
+              alt={item.caption ?? `${data.name} screenshot`}
+              widths={[420, 840]}
+              sizes="(max-width: 700px) 45vw, 320px"
+              format="webp"
+              loading="lazy"
+              decoding="async"
+            />
+            {item.caption && <figcaption class="preset-body preset-source">{item.caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {body && (
+    <article class="prose" set:html={body} />
+  )}
+
+  {(data.attribution.length > 0 || docsUrl || data.links.issues || data.links.homepage) && (
+    <section class="panel">
+      <h2>Credits and links</h2>
+      {data.attribution.length > 0 && (
+        <table class="attribution">
+          <thead>
+            <tr><th>Component</th><th>Licence</th></tr>
+          </thead>
+          <tbody>
+            {data.attribution.map((item) => (
+              <tr>
+                <td>{item.url ? <a href={item.url} rel="noopener">{item.name}</a> : item.name}</td>
+                <td class="muted">{item.license}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      <p class="small" style="margin-top:1rem">
+        <a href={repoUrl(meta.repo)} rel="noopener">Source code</a>
+        {docsUrl && <> · <a href={docsUrl} rel="noopener">Documentation</a></>}
+        {data.links.issues && <> · <a href={data.links.issues} rel="noopener">Issues</a></>}
+        {data.links.homepage && <> · <a href={data.links.homepage} rel="noopener">Homepage</a></>}
+      </p>
+    </section>
+  )}
+
+  <p class="small muted">
+    Published from <a href={repoUrl(meta.repo)} rel="noopener">{meta.repo}</a>{' '}
+    at <a href={`${repoUrl(meta.repo)}/commit/${meta.sha}`} rel="noopener"><code>{meta.sha.slice(0, 8)}</code></a>{meta.tag ? ` (${meta.tag})` : ''}.
+    {meta.errors.length > 0 && <> The site fragment failed validation, so this page is a fallback.</>}
+  </p>
+
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</Layout>

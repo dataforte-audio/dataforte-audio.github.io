@@ -1,0 +1,47 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getPlugins, usedCategories } from '../../lib/plugins';
+import { categoryLabel, statusLabel } from '@dataforte/site-spec';
+
+const plugins = getPlugins();
+const categories = usedCategories(plugins);
+const groups = [
+  ...categories.map((c) => ({
+    label: categoryLabel(c),
+    plugins: plugins.filter((p) => p.data.categories.includes(c))
+  })),
+  {
+    label: 'Not yet categorised',
+    plugins: plugins.filter((p) => p.data.categories.length === 0)
+  }
+].filter((group) => group.plugins.length > 0);
+---
+
+<Layout
+  title="All plugins — Dataforte Audio"
+  description={`The full catalogue of Dataforte Audio plugins: ${plugins.length} effects and instruments for LV2, VST3, CLAP and AU.`}
+>
+  <h1>All plugins</h1>
+  <p class="hero-blurb">{plugins.length} plugins, grouped by what they do.</p>
+
+  {groups.map((group) => (
+    <section>
+      <h2>{group.label}</h2>
+      <table>
+        <tbody>
+          {group.plugins.map((p) => (
+            <tr>
+              <td style="width:14rem">
+                <a href={`/plugins/${p.data.id}/`}><strong>{p.data.name}</strong></a>
+              </td>
+              <td class="muted">{p.data.tagline}</td>
+              <td style="width:7rem; text-align:right">
+                <span class="badge">{statusLabel(p.data.status)}</span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  ))}
+</Layout>
