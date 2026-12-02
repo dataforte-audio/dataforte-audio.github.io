@@ -80,6 +80,12 @@ lockfile diff (`npm run lock:update-all` locally, or the
 Releases are the exception — they are read live each build, so a nightly
 rebuild keeps versions and download tables current without a lockfile change.
 
+The pin-update workflow needs write access for its token. The Dataforte Audio
+organisation currently restricts workflow tokens to read-only, so that job
+prints the diff to the run summary instead of opening a pull request; run
+`npm run lock:update-all` and push, or relax *Settings → Actions → General →
+Workflow permissions*.
+
 ## Publishing
 
 GitHub Pages, deployed from an Actions artifact:

@@ -80,7 +80,27 @@ jobs:
           git checkout -B lock/update
           git add plugins.lock.json
           git commit -m 'Pin updated plugin revisions'
-          git push --force-with-lease origin lock/update
+
+          if ! git push --force-with-lease origin lock/update; then
+            # The organisation can disable write access for workflow tokens
+            # (Settings > Actions > General). Do not fail silently, and do not
+            # leave a red run behind a policy we cannot change from here.
+            echo "::warning::the workflow token cannot push; update the pins locally with 'npm run lock:update-all'"
+            {
+              echo '## Plugin pins are behind'
+              echo
+              echo 'The workflow token is read-only, so this run could not open the update pull request. Update locally:'
+              echo
+              echo '```'
+              echo 'npm run lock:update-all'
+              echo '```'
+              echo
+              echo '```diff'
+              cat /tmp/lock.diff
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
 
           if [ -z "$(gh pr list --head lock/update --state open --json number --jq '.[0].number')" ]; then
             gh pr create \
