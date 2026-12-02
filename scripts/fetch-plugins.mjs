@@ -16,10 +16,10 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { join, resolve } from 'node:path';
 import { validateFragment } from '@dataforte/site-spec';
 import sharp from 'sharp';
+import { api } from './lib/github.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const VENDOR = join(ROOT, 'vendor');
-const TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 const CONCURRENCY = 4;
 
 const PLATFORMS = [
@@ -37,26 +37,6 @@ const git = (args, cwd) =>
     stdio: ['ignore', 'pipe', 'pipe'],
     encoding: 'utf8'
   });
-
-/** Fetch JSON from the GitHub API, tolerating a missing release (404). */
-async function api(path) {
-  const res = await fetch(`https://api.github.com${path}`, {
-    headers: {
-      accept: 'application/vnd.github+json',
-      'user-agent': 'dataforte-audio-site',
-      ...(TOKEN ? { authorization: `Bearer ${TOKEN}` } : {})
-    }
-  });
-  if (res.status === 404) return null;
-  if (!res.ok) {
-    throw new Error(`GitHub API ${path}: ${res.status} ${res.statusText}`);
-  }
-  const remaining = res.headers.get('x-ratelimit-remaining');
-  if (remaining === '0') {
-    console.warn(`  ! GitHub API rate limit exhausted (unauthenticated: 60/hour)`);
-  }
-  return res.json();
-}
 
 function parsePlatform(name) {
   for (const [key, label] of PLATFORMS) {

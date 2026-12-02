@@ -10,9 +10,10 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { api } from './lib/github.mjs';
+
 const ROOT = join(import.meta.dirname, '..');
 const LOCK = join(ROOT, 'plugins.lock.json');
-const TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 
 const args = process.argv.slice(2);
 const all = args.includes('--all');
@@ -21,18 +22,6 @@ const [repoArg, shaArg] = args.filter((a) => !a.startsWith('--'));
 if (!all && !repoArg) {
   console.error('usage: update-lock.mjs --all | <owner/repo> [sha]');
   process.exit(2);
-}
-
-async function api(path) {
-  const res = await fetch(`https://api.github.com${path}`, {
-    headers: {
-      accept: 'application/vnd.github+json',
-      'user-agent': 'dataforte-audio-site',
-      ...(TOKEN ? { authorization: `Bearer ${TOKEN}` } : {})
-    }
-  });
-  if (!res.ok) throw new Error(`${path}: ${res.status} ${res.statusText}`);
-  return res.json();
 }
 
 const lock = JSON.parse(readFileSync(LOCK, 'utf8'));
@@ -45,7 +34,7 @@ if (targets.length === 0) {
 
 const changes = [];
 for (const entry of targets) {
-  const sha = shaArg && !all ? shaArg : (await api(`/repos/${entry.repo}/commits/main`)).sha;
+  const sha = shaArg && !all ? shaArg : (await api(`/repos/${entry.repo}/commits/main`, { required: true })).sha;
   let tag = entry.tag;
   try {
     tag = (await api(`/repos/${entry.repo}/releases/latest`)).tag_name;
