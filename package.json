@@ -15,6 +15,7 @@
     "lock:update-all": "node scripts/update-lock.mjs --all"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
     "@dataforte/site-spec": "file:../site-spec",
     "astro": "^7.4.14",
     "markdown-it": "^14.1.0",
