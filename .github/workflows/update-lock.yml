@@ -26,21 +26,26 @@ jobs:
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           path: app
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           repository: dataforte-audio/site-spec
           path: site-spec
           ref: v1
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: app/package-lock.json
+
+      # A file: dependency is symlinked, not installed, so the contract's own
+      # dependencies have to be installed too.
+      - run: npm ci
+        working-directory: site-spec
 
       - run: npm ci
         working-directory: app
