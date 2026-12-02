@@ -54,6 +54,10 @@ jobs:
         working-directory: app
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Canonical URL for absolute links, the feed and the sitemap. Set the
+          # repository variable SITE_URL to https://plugins.dataforte.net once
+          # the custom domain resolves; until then serve the Pages URL.
+          SITE_URL: ${{ vars.SITE_URL || 'https://dataforte-audio.github.io' }}
         run: npm run build
 
       - uses: actions/configure-pages@v5
