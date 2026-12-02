@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import DownloadTable from '../../components/DownloadTable.astro';
-import PresetGallery from '../../components/PresetGallery.astro';
+import PresetTable from '../../components/PresetTable.astro';
 import DemoList from '../../components/DemoList.astro';
 import { getPlugins, repoUrl } from '../../lib/plugins';
 import { fragmentImage } from '../../lib/images';
@@ -120,18 +120,14 @@ const jsonLd = {
     </div>
   )}
 
-  {plugin.presets.length > 0 && (
-    <div id="presets">
-      <PresetGallery presets={plugin.presets} dir={plugin.dir} />
-    </div>
-  )}
+  {plugin.presets.length > 0 && <PresetTable presets={plugin.presets} />}
 
   {gallery.length > 0 && (
     <section class="panel">
       <h2>Screenshots</h2>
-      <div class="preset-grid">
+      <div class="gallery-grid">
         {gallery.map((item) => (
-          <figure class="preset" style="margin:0">
+          <figure class="gallery-item">
             <Image
               src={item.image}
               alt={item.caption ?? `${data.name} screenshot`}
@@ -141,7 +137,7 @@ const jsonLd = {
               loading="lazy"
               decoding="async"
             />
-            {item.caption && <figcaption class="preset-body preset-source">{item.caption}</figcaption>}
+            {item.caption && <figcaption>{item.caption}</figcaption>}
           </figure>
         ))}
       </div>

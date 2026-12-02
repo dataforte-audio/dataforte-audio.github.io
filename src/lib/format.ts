@@ -9,7 +9,7 @@ export const formatBytes = (bytes: number): string => {
 export const formatDate = (iso: string): string =>
   new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
-const PLATFORM_ORDER = ['linux-x86_64', 'linux-arm64', 'macos-arm64', 'macos-intel', 'win64', 'src'];
+const PLATFORM_ORDER = ['linux-x86_64', 'linux-arm64', 'macos-arm64', 'macos-intel', 'win64', 'windows-x86_64', 'src'];
 
 export const platformRank = (asset: ReleaseAsset): number => {
   const i = asset.platform ? PLATFORM_ORDER.indexOf(asset.platform.key) : -1;
@@ -54,7 +54,7 @@ export function downloadLabel(asset: ReleaseAsset): string {
   const key = asset.platform?.key ?? '';
   if (isSource(asset)) return 'Source archive';
   if (key.startsWith('linux')) return 'LV2 · VST3 · CLAP';
-  if (key === 'win64') return 'VST3';
-  if (key.startsWith('macos')) return 'AU installer';
+  if (key.startsWith('win')) return 'VST3';
+  if (key.startsWith('macos')) return asset.format === 'pkg' ? 'AU installer' : 'macOS bundle';
   return asset.format.toUpperCase();
 }

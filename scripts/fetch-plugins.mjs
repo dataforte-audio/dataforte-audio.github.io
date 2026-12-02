@@ -27,7 +27,9 @@ const PLATFORMS = [
   ['linux-arm64', 'Linux arm64'],
   ['macos-arm64', 'macOS Apple silicon'],
   ['macos-intel', 'macOS Intel'],
+  ['macos-x86_64', 'macOS Intel'],
   ['win64', 'Windows x86_64'],
+  ['windows-x86_64', 'Windows x86_64'],
   ['src', 'Source']
 ];
 

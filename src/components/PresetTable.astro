@@ -1,0 +1,57 @@
+---
+import type { Preset } from '../lib/types';
+
+interface Props {
+  presets: Preset[];
+}
+const { presets } = Astro.props;
+
+const provenance = (preset: Preset) => {
+  const who = [preset.artist, preset.song].filter(Boolean).join(' — ');
+  return [who, preset.source].filter(Boolean).join(' · ');
+};
+---
+
+<section class="panel" id="presets">
+  <h2>Presets</h2>
+  <p class="muted small">
+    Shipped with the plugin and exported to LV2, VST3 and CLAP. Values are the stored
+    parameter settings; long parameter lists show only what the preset changes.
+  </p>
+
+  {presets.length === 0 ? (
+    <p class="muted">No presets published yet.</p>
+  ) : (
+    <div class="table-wrap">
+      <table class="preset-table">
+        <thead>
+          <tr>
+            <th>Preset</th>
+            <th>Settings</th>
+          </tr>
+        </thead>
+        <tbody>
+          {presets.map((preset) => (
+            <tr>
+              <td>
+                <span class="preset-name">{preset.name}</span>
+                {provenance(preset) && <span class="preset-source">{provenance(preset)}</span>}
+              </td>
+              <td>
+                {Object.keys(preset.values).length === 0 ? (
+                  <span class="muted small">plugin defaults</span>
+                ) : (
+                  <span class="preset-values">
+                    {Object.entries(preset.values).map(([key, value]) => (
+                      <span>{key} {value}</span>
+                    ))}
+                  </span>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+</section>
