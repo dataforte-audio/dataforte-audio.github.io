@@ -179,6 +179,14 @@ async function prepare(entry) {
 
   if (existsSync(siteDir)) {
     const result = validateFragment(siteDir);
+    if (result.ok && result.data && result.data.id !== entry.id) {
+      // The bundle id is the URL slug; a mismatch means the lockfile key is
+      // wrong and the page would be built under a different path.
+      result.ok = false;
+      result.errors.push(
+        `site/plugin.json declares id "${result.data.id}" but plugins.lock.json pins it as "${entry.id}"`
+      );
+    }
     if (result.ok) {
       for (const w of result.warnings) notes.push(`site: ${w}`);
       if (!existsSync(join(siteDir, 'body.md'))) {

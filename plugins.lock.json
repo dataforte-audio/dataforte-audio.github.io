@@ -21,6 +21,12 @@
       "tag": "v0.9.1"
     },
     {
+      "id": "ferric",
+      "repo": "dataforte-audio/ferric",
+      "sha": "0b4dd810b04d8ae6a3024b88cb832912aff1cfba",
+      "tag": null
+    },
+    {
       "id": "fullbore",
       "repo": "dataforte-audio/fullbore",
       "sha": "605ec5ab75b50fb7b01e8fec52589ea3979df1c5",
