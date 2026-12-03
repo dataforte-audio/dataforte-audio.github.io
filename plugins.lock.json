@@ -5,98 +5,98 @@
     {
       "id": "bluesfuse",
       "repo": "dataforte-audio/bluesfuse-preamp",
-      "sha": "8053ac4cb7837638ff8b126cc3fb5e145067e663",
-      "tag": "v0.9.1"
+      "sha": "c2b94c0cd77e4236720b9281911517ca82760d10",
+      "tag": "v0.9.2"
     },
     {
       "id": "cheekyape",
       "repo": "dataforte-audio/cheeky-ape",
       "sha": "bade22368d328714a7ad3894d87e8355293f4f53",
-      "tag": null
+      "tag": "v0.9.0"
     },
     {
       "id": "coralensemble",
       "repo": "dataforte-audio/coral-ensemble",
       "sha": "fd43c06f2692c4f6cf078ed47af1b78392c2ef60",
-      "tag": "v0.9.1"
+      "tag": "v0.10.0"
     },
     {
       "id": "eclecticmistress",
       "repo": "dataforte-audio/eclectic-mistress",
       "sha": "1440a098964029c54034f14bdd0cfc35d8bd109e",
-      "tag": "v0.9.1"
+      "tag": "v0.11.0"
     },
     {
       "id": "ferric",
       "repo": "dataforte-audio/ferric",
-      "sha": "3e9b9d0123b5093ef0430f4d03851b795e2b9efe",
-      "tag": null
+      "sha": "22d35b2d7b6425c49ab5d177ed00368283cfc925",
+      "tag": "v0.10.0"
     },
     {
       "id": "fullbore",
       "repo": "dataforte-audio/fullbore",
-      "sha": "13c7f6135a357d06d09a373095e664a48c087ea1",
-      "tag": "v0.9.1"
+      "sha": "92d96b39364a51247f2faba589dcf5047251f200",
+      "tag": "v0.9.2"
     },
     {
       "id": "highness",
       "repo": "dataforte-audio/highness",
-      "sha": "14d58e4556be7550702d5dd899dde0458813db12",
-      "tag": "v0.9.1"
+      "sha": "ecdd31e4e412ad41834adc0aface8c50c6297164",
+      "tag": "v0.9.2"
     },
     {
       "id": "ironlung",
       "repo": "dataforte-audio/iron-lung",
-      "sha": "74bda7f225070f3e10ceaa2efd8bfb6e6ebd4249",
-      "tag": "v0.9.1"
+      "sha": "71cc8310ba6cc3ced8ea46e3e1eff51f01c338cb",
+      "tag": "v0.9.2"
     },
     {
       "id": "overbrew",
       "repo": "dataforte-audio/overbrew",
       "sha": "e413b33b0c836ae6b7d8920ad8494962c2ef50e4",
-      "tag": null
+      "tag": "v0.9.0"
     },
     {
       "id": "pickupweaver",
       "repo": "dataforte-audio/pickup-weaver",
-      "sha": "5b8d87e372bbe92414ae888dd4752b0a82a33913",
-      "tag": "v0.9.0"
+      "sha": "0d0f65d7552d51153d5a3cde269ff74f5b13ce88",
+      "tag": "v0.9.1"
     },
     {
       "id": "polyfold",
       "repo": "dataforte-audio/polyfold",
-      "sha": "ffe010bdd5db13a3cdb4b3055739e25e30f23d0a",
-      "tag": null
+      "sha": "6b380442fb3765dfc829689dbee03733175affc5",
+      "tag": "v0.1.1"
     },
     {
       "id": "stringler",
       "repo": "dataforte-audio/stringler",
-      "sha": "77fd5a65ad3ecf48e71d99d83ebec8c70f63c4a6",
-      "tag": "v0.9.1"
+      "sha": "32b7176943bcc8b207c11c98d08e21ee6df3e49f",
+      "tag": "v0.10.1"
     },
     {
       "id": "tinderbox",
       "repo": "dataforte-audio/tinderbox",
       "sha": "4cde33d598bad465b5dd0cffef7685399f8a7b0c",
-      "tag": null
+      "tag": "v0.10.0"
     },
     {
       "id": "understudy",
       "repo": "dataforte-audio/understudy",
       "sha": "493fb2ba8d5455d60aa0ecbda933772462ede6d2",
-      "tag": null
+      "tag": "v0.9.0"
     },
     {
       "id": "unfazed",
       "repo": "dataforte-audio/unfazed",
-      "sha": "73709a910b04bf38a445fc0f0ad14d6b845c235c",
-      "tag": "v0.9.1"
+      "sha": "e69013073d3fde0a70b6217a96fbc12a4187a226",
+      "tag": "v0.9.2"
     },
     {
       "id": "whycry",
       "repo": "dataforte-audio/why-cry",
-      "sha": "949ac84708855a78c309fc766fe5cbfe4807ad32",
-      "tag": "v0.9.0"
+      "sha": "3a38e05db483708424461909045f577f87dd2649",
+      "tag": "v0.9.1"
     }
   ]
 }
