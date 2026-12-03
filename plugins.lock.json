@@ -9,6 +9,12 @@
       "tag": "v0.9.1"
     },
     {
+      "id": "cheekyape",
+      "repo": "dataforte-audio/cheeky-ape",
+      "sha": "bade22368d328714a7ad3894d87e8355293f4f53",
+      "tag": null
+    },
+    {
       "id": "coralensemble",
       "repo": "dataforte-audio/coral-ensemble",
       "sha": "fd43c06f2692c4f6cf078ed47af1b78392c2ef60",
