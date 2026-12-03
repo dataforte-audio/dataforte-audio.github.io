@@ -16,9 +16,8 @@ let cache: PluginEntry[] | null = null;
 
 /**
  * Every plugin pinned in plugins.lock.json, read from the fragments that
- * scripts/fetch-plugins.mjs materialised into vendor/. Sorted by category,
- * then name, so the site's order is stable and editorial rather than
- * accidental.
+ * scripts/fetch-plugins.mjs materialised into vendor/, in alphabetical order.
+ * The catalogue view groups them by category instead.
  */
 export function getPlugins(): PluginEntry[] {
   if (cache) return cache;
@@ -50,11 +49,7 @@ export function getPlugins(): PluginEntry[] {
     ];
   });
 
-  cache.sort((a, b) => {
-    const ca = Math.min(...a.data.categories.map((c) => categoryOrder[c] ?? 99), 99);
-    const cb = Math.min(...b.data.categories.map((c) => categoryOrder[c] ?? 99), 99);
-    return ca - cb || a.data.name.localeCompare(b.data.name);
-  });
+  cache.sort((a, b) => a.data.name.localeCompare(b.data.name));
 
   return cache;
 }

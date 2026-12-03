@@ -23,6 +23,12 @@
   box-sizing: border-box;
 }
 
+/* Author rules override the UA stylesheet, so `hidden` needs to be explicit:
+   .card sets display:flex and would otherwise win. */
+[hidden] {
+  display: none !important;
+}
+
 html {
   color-scheme: dark;
   scroll-behavior: smooth;
