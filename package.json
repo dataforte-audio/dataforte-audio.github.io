@@ -12,7 +12,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "lock:update": "node scripts/update-lock.mjs",
-    "lock:update-all": "node scripts/update-lock.mjs --all"
+    "lock:update-all": "node scripts/update-lock.mjs --all",
+    "test:ui": "node test/filter.test.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

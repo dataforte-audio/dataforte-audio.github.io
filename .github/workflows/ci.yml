@@ -45,6 +45,10 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm run build
 
+      - name: Browser checks (filter, search, ordering)
+        working-directory: app
+        run: npm run test:ui
+
       - name: Report fallback pages
         if: always()
         working-directory: app

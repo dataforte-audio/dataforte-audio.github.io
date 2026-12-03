@@ -32,6 +32,7 @@ The content contract is a sibling checkout:
 ```bash
 npm install
 npm run dev            # fetch every plugin, then serve on :4321
+npm run test:ui        # drive the built site in headless Chrome (filter, search, order)
 ```
 
 To preview one plugin's fragment while editing that plugin:
@@ -115,7 +116,8 @@ scripts/dev-fragment.mjs    preview one fragment locally
 ## Known gaps
 
 - No full-text search yet: the index filters by category and name in the
-  browser. Pagefind over `dist/` is the next step.
+  browser, which `npm run test:ui` covers end to end. Pagefind over `dist/`
+  is the next step.
 - No audio demos: no plugin repository ships demo recordings yet. `site/demos`
   is wired through to `<audio>` players when they do.
 - Pages are static; there is no comments or changelog view beyond the release
