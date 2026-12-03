@@ -75,6 +75,12 @@
       "tag": "v0.9.1"
     },
     {
+      "id": "tinderbox",
+      "repo": "dataforte-audio/tinderbox",
+      "sha": "4cde33d598bad465b5dd0cffef7685399f8a7b0c",
+      "tag": null
+    },
+    {
       "id": "understudy",
       "repo": "dataforte-audio/understudy",
       "sha": "493fb2ba8d5455d60aa0ecbda933772462ede6d2",
