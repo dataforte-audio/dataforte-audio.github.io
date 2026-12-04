@@ -9,6 +9,12 @@
       "tag": "v0.9.2"
     },
     {
+      "id": "caterwaul",
+      "repo": "dataforte-audio/caterwaul",
+      "sha": "ee74b779119c81088fd84c260e70f7eef38b716c",
+      "tag": "v0.9.0"
+    },
+    {
       "id": "cheekyape",
       "repo": "dataforte-audio/cheeky-ape",
       "sha": "bade22368d328714a7ad3894d87e8355293f4f53",
@@ -49,6 +55,12 @@
       "repo": "dataforte-audio/iron-lung",
       "sha": "71cc8310ba6cc3ced8ea46e3e1eff51f01c338cb",
       "tag": "v0.9.2"
+    },
+    {
+      "id": "mohair",
+      "repo": "dataforte-audio/mohair",
+      "sha": "c047f06f79e68cae5a9e3a0dc98e5bdeb77c33b8",
+      "tag": "v0.1.1"
     },
     {
       "id": "overbrew",
