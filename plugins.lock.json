@@ -69,6 +69,12 @@
       "tag": "v0.9.0"
     },
     {
+      "id": "paulsshoe",
+      "repo": "dataforte-audio/paulsshoe",
+      "sha": "c852dd7f9e9051705ef93ca19bfe1ac8433f5bc0",
+      "tag": "v0.9.0"
+    },
+    {
       "id": "pickupweaver",
       "repo": "dataforte-audio/pickup-weaver",
       "sha": "0d0f65d7552d51153d5a3cde269ff74f5b13ce88",
